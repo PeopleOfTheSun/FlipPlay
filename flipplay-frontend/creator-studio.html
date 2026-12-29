@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlipPlay — Creator Studio</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html">FlipPlay</a>
+    <div class="nav-actions">
+      <a id="creator-studio-menu" href="creator-studio.html">Creator Studio</a>
+      <span id="user-badge">Guest</span>
+      <button id="auth-action-btn" type="button">Login</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1 id="studio-title">Tambah Konten Baru</h1>
+    <form id="media-form" class="card">
+      <label>Judul <input type="text" name="title" required /></label>
+      <small id="error-title" class="field-error"></small>
+
+      <label>Tipe <input type="text" name="type" placeholder="movie / anime / drama" required /></label>
+      <small id="error-type" class="field-error"></small>
+
+      <label>Genre <input type="text" name="genre" required /></label>
+      <small id="error-genre" class="field-error"></small>
+
+      <label>Tahun Rilis <input type="number" name="release_year" required /></label>
+      <small id="error-release_year" class="field-error"></small>
+
+      <label>Durasi / Episode <input type="number" name="duration_or_episodes" required /></label>
+      <small id="error-duration_or_episodes" class="field-error"></small>
+
+      <label>Cover / Gambar <input type="file" name="file_path" accept="image/*" /></label>
+      <small id="error-file_path" class="field-error"></small>
+
+      <p id="form-status" class="error-text"></p>
+      <button type="submit">Simpan</button>
+    </form>
+  </main>
+
+  <script type="module" src="js/creator.js"></script>
+</body>
+</html>

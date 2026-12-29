@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlipPlay — Katalog Hiburan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo">FP</span>
+        <span class="brand-name">Flip<span>Play</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#catalog-section" class="nav-link active">Katalog</a>
+        <a href="#features-section" class="nav-link">Keunggulan</a>
+        <a id="creator-studio-menu" href="creator-studio.html" class="nav-link nav-creator hidden">
+          + Creator Studio
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <span id="user-badge" class="user-badge">Guest</span>
+        <button id="auth-action-btn" type="button" class="btn btn-primary btn-sm">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="container hero-content">
+        <span class="hero-pill">Platform Katalog Anime, Drama &amp; Film</span>
+        <h1>Temukan &amp; Kelola Koleksi <span>Hiburan Favoritmu</span></h1>
+        <p class="hero-subtitle">
+          Jelajahi katalog hiburan terkurasi dalam satu tempat. Pengguna dengan peran
+          <strong>creator</strong> dapat langsung mengunggah cover, menambah judul baru,
+          serta mengelola konten melalui Creator Studio.
+        </p>
+        <div class="hero-cta">
+          <a href="#catalog-section" class="btn btn-primary">Jelajahi Katalog</a>
+          <a href="login.html" class="btn btn-ghost">Masuk / Daftar</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>JWT Auth</strong>
+            <span>Keamanan Sesi</span>
+          </div>
+          <div class="stat-item">
+            <strong>RBAC</strong>
+            <span>Akses User &amp; Creator</span>
+          </div>
+          <div class="stat-item">
+            <strong>Live Media</strong>
+            <span>Upload Cover Dinamis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG SECTION -->
+    <section id="catalog-section" class="section container">
+      <div class="section-header">
+        <div>
+          <h2>Katalog Konten</h2>
+          <p class="section-desc">Daftar film, anime, dan drama terbaru dari server FlipPlay.</p>
+        </div>
+        <p id="status-message" class="status-pill"></p>
+      </div>
+
+      <div id="media-list" class="media-grid"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features-section" class="section container">
+      <div class="section-header centered">
+        <h2>Kenapa FlipPlay?</h2>
+        <p class="section-desc">Dirancang ringan, responsif, dan terintegrasi langsung dengan REST API.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">🎬</div>
+          <h3>Katalog Terstruktur</h3>
+          <p>Menampilkan judul, tipe tayangan, genre, tahun rilis, hingga gambar cover langsung dari storage backend.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>Autentikasi Aman</h3>
+          <p>Menggunakan token JWT di setiap request terproteksi lengkap dengan deteksi otomatis saat sesi berakhir.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Creator Studio</h3>
+          <p>Alur CRUD cepat dengan FormData untuk unggah gambar, validasi per field, serta proteksi hak akses.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-logo">FP</span>
+          <span class="brand-name">Flip<span>Play</span></span>
+        </a>
+        <p>Platform katalog hiburan modern untuk eksplorasi anime, drama, film, dan manajemen konten kreator.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="#catalog-section">Katalog Konten</a></li>
+          <li><a href="#features-section">Keunggulan</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Akun</h4>
+        <ul>
+          <li><a href="login.html">Login / Register</a></li>
+          <li><a href="creator-studio.html">Creator Studio</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 FlipPlay. All rights reserved.</span>
+        <span>Built with HTML, CSS, JavaScript &amp; Laravel API</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/catalog.js"></script>
+</body>
+</html>
