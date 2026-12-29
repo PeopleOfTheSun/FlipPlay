@@ -61,3 +61,41 @@ FlipPlay adalah aplikasi katalog hiburan berbasis arsitektur terpisah antara **f
 1. **Backend (`flipplay-backend`)**: Salin `.env.example` ke `.env`, pastikan `APP_URL=http://127.0.0.1:8000` dan `FILESYSTEM_DISK=public`, jalankan database/migrasi, buat symlink `php artisan storage:link`, lalu `php artisan serve`.
 2. **Frontend (`flipplay-frontend`)**: Pastikan `API_BASE_URL` di `js/config.js` mengarah ke `http://127.0.0.1:8000/api`, lalu jalankan dengan Live Server.
 3. **CORS & Dokumentasi**: Pastikan origin Live Server ada di `config/cors.php`, `.env` tidak di-commit, dan sertakan koleksi Postman/referensi endpoint jika diperlukan.
+
+---
+
+## Akun Demo (User & Creator)
+
+Gunakan akun berikut untuk pengujian fitur sesuai peran (**RBAC**). *(Sesuaikan jika email/password di database lokal Anda berbeda.)*
+
+| Role | Email | Password | Hak Akses |
+| :--- | :--- | :--- | :--- |
+| **Creator** | `creator@flipplay.test` | `password123` | Melihat katalog, akses **Creator Studio**, tambah/edit/hapus konten & upload gambar |
+| **User** | `user@flipplay.test` | `password123` | Melihat katalog saja; tidak bisa mengakses **Creator Studio** (ditolak `403` / redirect) |
+
+> **Cara membuat/reset akun lewat Tinker** (jika akun di atas belum ada di database lokal):
+> ```bash
+> php artisan tinker
+> ```
+> ```php
+> // Akun Creator
+> \App\Models\User::updateOrCreate(
+>     ['email' => 'creator@flipplay.test'],
+>     ['name' => 'Creator FlipPlay', 'password' => bcrypt('password123'), 'role' => 'creator']
+> );
+>
+> // Akun User
+> \App\Models\User::updateOrCreate(
+>     ['email' => 'user@flipplay.test'],
+>     ['name' => 'User FlipPlay', 'password' => bcrypt('password123'), 'role' => 'user']
+> );
+> ```
+> *(Ketik `exit` untuk keluar dari Tinker.)*
+
+## Tutorial Menjalankan Aplikasi
+
+### 1. Menyalakan Database & Backend (`flipplay-backend`)
+
+1. Nyalakan database (jika menggunakan MySQL di Homebrew):
+   ```bash
+   brew services start mysql
